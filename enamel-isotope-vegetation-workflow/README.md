@@ -172,7 +172,6 @@ Thesis: Klekovkin, V. (2026). *¹³C as tracer of Middle Pleistocene forest deve
 - Tejada-Lara, J.V., et al. (2018). Body mass predicts isotope enrichment in herbivorous mammals. *Proceedings of the Royal Society B* 285(1881).
 - Kohn, M.J. (2010). Carbon isotope compositions of terrestrial C3 plants as indicators of (paleo)ecology and (paleo)climate. *PNAS* 107. https://doi.org/10.1073/pnas.1004933107
 - Pearce, E.A., et al. (2023). Substantial light woodland and open vegetation characterised the temperate forest biome before *Homo sapiens*. *Science Advances* 9, eadi9135.
-- TODO: add the exact source of the "C3 mean (Pushkina)" reference line.
 
 ## Acknowledgements
 
