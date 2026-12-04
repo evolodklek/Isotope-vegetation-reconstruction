@@ -1,0 +1,183 @@
+# Enamel isotope vegetation workflow
+
+**R workflow for reconstructing Middle Pleistocene vegetation structure from stable carbon and oxygen isotopes in large-herbivore tooth enamel. It compares alternative enamel–diet correction approaches (CL and TJ) and combines them in a body-mass-zoned framework.**
+
+Developed for the M.Sc. thesis *¹³C as tracer of Middle Pleistocene forest development* (University of Tübingen, 2026). The case study covers six Middle to Late Pleistocene faunal assemblages in southern Germany, from Mauer (MIS 15) to the Swabian Jura caves Vogelherd and Bockstein (MIS 3).
+
+---
+
+## What this project does
+
+1. **Builds a specimen-level dataset.** The author compiled a large dataset (153 enamel samples) from published and unpublished isotope data, and assembled the body-mass, physiology and enrichment inputs for each specimen.
+2. **Converts raw enamel values into vegetation-equivalent diet values.** The author studied the calculation methodology and converted measured enamel δ¹³C into diet δ¹³C with two alternative enrichment approaches:
+   - **CL**: digestive-physiology-based enrichment (Cerling et al. 2021)
+   - **TJ**: body-mass-based enrichment (Tejada-Lara et al. 2018)
+3. **Combines them in a mass-zoned rule** (Zones A, B, C) to produce one *final diet value* per specimen.
+4. **Reconstructs vegetation structure** per site: spread, heterogeneity and an *open signal* (share of specimens above a diet-δ¹³C threshold), arranged chronologically.
+5. **Tests how much the choice of method matters:** paired CL/TJ comparisons, a comparison with collagen-derived values, and (new) a sensitivity and reclassification analysis.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A[("Master dataset<br/>153 specimens, published + unpublished")] --> B["01 Prepare data<br/>standardise columns, harmonise sites"]
+    B --> C["Enamel → diet conversion<br/>CL and TJ enrichment"]
+    C --> D["Mass zones<br/>A ≤300 kg · B 300–2000 kg · C ≥5000 kg"]
+    D --> E["Zoned final diet δ13C"]
+    D --> F["02 Zone boundaries<br/>offset vs body mass"]
+    E --> G["03 Site openness<br/>spread · SD · open signal"]
+    E --> H["05–07 Specimen plots<br/>paired · biplots δ13C–δ18O"]
+    E --> I["08 Collagen comparison"]
+    E --> J["09 Sensitivity and<br/>reclassification"]
+    G --> K["output/figures · output/tables"]
+    F --> K
+    H --> K
+    I --> K
+    J --> K
+```
+
+## The calculation
+
+**Enamel → diet.** With α = (δ¹³C<sub>enamel</sub> + 1000) / (δ¹³C<sub>diet</sub> + 1000) and ε = (α − 1) × 1000:
+
+```
+δ13C_diet = (δ13C_enamel + 1000) / (1 + ε / 1000) − 1000
+```
+
+ε comes from CL (by digestive physiology) or TJ (by body mass). The master table carries the resulting columns (`d13C_CL`, `d13C_TJ` and their min/max); script 01 recomputes diet values from the ε columns and reports any inconsistency.
+
+**Zoned rule** (`R/utils_method.R`, parameters in `config/config.R`):
+
+| Zone | Body mass | Estimates kept | Final diet value |
+|---|---|---|---|
+| A (small) | ≤ 300 kg | CL and TJ | mean of CL and TJ |
+| B (medium) | 300–2000 kg | CL primary, adjusted toward TJ | CL shifted by `cl_shift_permil` (1 ‰) toward TJ |
+| C (large) | ≥ 5000 kg | CL only | CL |
+| — | 2000–5000 kg | undefined | `NA` (a warning is printed) |
+
+**Open signal.** Share of specimens whose final diet δ¹³C is above −27 ‰ (equivalent to −13 ‰ in enamel). The two thresholds are the same line on two scales, 14 ‰ apart, not independent tests.
+
+## Repository structure
+
+```
+.
+├── README.md
+├── config/config.R              # all analyst-chosen parameters, site lookup, chronology, colours
+├── R/
+│   ├── 00_setup.R               # packages + config + helpers (sourced by every script)
+│   ├── utils_data.R             # reading, column standardisation, site harmonisation
+│   ├── utils_method.R           # enamel→diet, zones, zoned correction, boundary solver
+│   └── utils_plot.R             # theme, labels, save helpers
+├── scripts/
+│   ├── 01_prepare_data.R
+│   ├── 02_zone_boundaries.R
+│   ├── 03_site_openness.R
+│   ├── 03b_interactive_openness_figure.R   # optional (plotly)
+│   ├── 04_plot_method_scheme.R
+│   ├── 05_plot_raw_vs_diet.R
+│   ├── 06_paired_comparison.R
+│   ├── 07_biplots_d13C_d18O.R
+│   ├── 08_collagen_validation.R
+│   ├── 09_sensitivity_reclassification.R
+│   └── run_all.R
+├── data/
+│   ├── README.md                # data dictionary
+│   ├── collagen_validation.csv
+│   ├── templates/master_dataset_template.csv
+│   └── raw/                     # put master_dataset.xlsx|csv here (git-ignored)
+├── docs/figures/                # example figures from the thesis
+└── output/{figures,tables}/     # generated
+```
+
+## Getting started
+
+**Requirements:** R ≥ 4.1 and the packages `dplyr`, `tidyr`, `ggplot2`, `readxl`, `readr`, `stringr`, `forcats`, `tibble`, `patchwork`, `ggrepel` (optional: `plotly`, `htmlwidgets` for the interactive figure).
+
+```r
+install.packages(c("dplyr","tidyr","ggplot2","readxl","readr","stringr",
+                   "forcats","tibble","patchwork","ggrepel"))
+install.packages(c("plotly","htmlwidgets"))   # optional
+```
+
+1. Clone the repository and open the folder as the R working directory (the scripts expect the project root).
+2. Put your master table at `data/raw/master_dataset.xlsx` (or `.csv`; see `data/README.md` for the columns).
+3. Run everything: `source("scripts/run_all.R")`, or run the scripts one by one in numerical order (script 01 must run first).
+
+## Script reference
+
+| Script | Purpose | Main outputs |
+|---|---|---|
+| `01_prepare_data.R` | Read and standardise the master table, harmonise sites, apply the zoned correction, run consistency checks | `data/processed/master_processed.rds`, `master_processed.csv` |
+| `02_zone_boundaries.R` | CL–TJ offset vs ln body mass, quadratic fit, zones from offset thresholds, mass values where the curve crosses the thresholds, zone agreement check, Table S2 | `zone_boundaries_*.png`, `zone_boundaries_derived.csv`, `zone_agreement.csv`, `table_S2_zones_by_taxon.csv` |
+| `03_site_openness.R` | Site spread, heterogeneity, open signal, Bad Cannstatt split; recomputes the thesis open-signal values and reports differences | `site_*.png`, `site_summary.csv`, `open_signal_check.csv` |
+| `03b_interactive_openness_figure.R` | Interactive dual-axis figure (boxplots + open-signal bars) | `combined_carbon_openness_dual_axis.html` |
+| `04_plot_method_scheme.R` | Conceptual scheme of the method | `method_scheme.png` |
+| `05_plot_raw_vs_diet.R` | Per-specimen raw enamel → diet values by site | `raw_vs_diet_group1/2.png` |
+| `06_paired_comparison.R` | TJ vs CL for the same individuals; boxplots by taxon | `paired_cervids.png`, `paired_proboscideans.png`, `boxplots_by_taxon.png` |
+| `07_biplots_d13C_d18O.R` | δ¹³C–δ¹⁸O biplots (ellipses, hulls, error bars), final plotting table | `biplot_*.png`, `final_plotting_table.csv` |
+| `08_collagen_validation.R` | CL, TJ and the zoned estimate against collagen-derived values | `method_vs_collagen_validation.png`, `collagen_*.csv` |
+| `09_sensitivity_reclassification.R` | **New.** Reclassification of open/closed between CL and TJ; scan of shift and threshold | `reclassification_*`, `sensitivity_*` |
+
+## Example outputs
+
+Figures from the thesis (generated again, with the current scripts, in `output/figures/`).
+
+| | |
+|---|---|
+| ![Zone boundaries](docs/figures/zone_boundaries.png) | ![Paired cervids](docs/figures/paired_cervids.png) |
+| CL–TJ offset against body mass, with zones | TJ vs CL for the same individuals (cervids) |
+| ![Raw vs diet](docs/figures/raw_vs_diet_group2.png) | ![Boxplots by taxon](docs/figures/boxplots_by_taxon.png) |
+| Raw enamel to diet values per specimen | CL and TJ by taxon |
+| ![Proboscideans](docs/figures/paired_proboscideans.png) | |
+| TJ vs CL for proboscideans | |
+
+## Configuration and sensitivity
+
+Every analyst-chosen number is in `config/config.R`: zone mass breaks, the Zone-B shift (1 ‰), the offset thresholds (+0.5 / −1 ‰), the diet threshold (−27 ‰), site spelling, chronology and colours. Change a value, re-run script 01, and everything downstream updates. Script 09 shows how the site-level open signal responds to the shift and the threshold.
+
+## Limitations and known issues
+
+These are parameters and design choices to be aware of when interpreting results.
+
+- **The 1 ‰ shift and the offset thresholds are analyst-chosen.** The Zone-B shift applies the full amount regardless of how large |TJ − CL| is. Use script 09 to report results across 0–1.5 ‰.
+- **The correction is mostly arithmetic.** CL and TJ are deterministic functions of the assumed body mass and physiology, so the CL–TJ offset is a consequence of the formulas. The empirical content lies in what the offset does to the open/closed classification (script 09).
+- **Zones are applied by body mass but diagnosed by offset.** Script 02 reports where the two definitions disagree. Zones A and C are almost single taxonomic groups, so body mass and taxon cannot be separated.
+- **The −27 ‰ baseline is fixed from MIS 15 to MIS 3.** No correction for changing atmospheric δ¹³C or precipitation is applied.
+- **Collagen comparison (script 08) is a consistency check, not an accuracy test.** Enamel (Vogelherd/Bockstein, n = 5) and collagen (Hohle Fels, n = 7) come from different localities, and in this table the zoned value equals CL − 1 ‰ by construction.
+- **Open signal is not land cover.** The share of specimens above a threshold is not directly comparable with pollen-based land-cover proportions (REVEALS-LOVE). The 80 % line is shown for orientation only.
+- **Chronology labels need verification.** The original scripts disagree (Bad Cannstatt: MIS 5 vs MIS 11; Sammet: MIS 10 vs MIS 11). Edit `config$chronology` once confirmed.
+- **Undefined mass range.** Specimens between 2000 and 5000 kg get no final value (none in the thesis dataset).
+- **TJ and CL enrichment values are read from the dataset.** The regression coefficients and physiology classes are not re-implemented here.
+
+## Roadmap
+
+- Monte Carlo propagation of CL/TJ and body-mass uncertainty, giving the probability that a specimen is open
+- Data-derived divergence threshold instead of a fixed value
+- Continuous weighting of CL and TJ instead of hard zones
+- Mixture models on δ¹³C–δ¹⁸O for time-averaged assemblages
+- Validation on modern reference taxa with known diet and habitat
+
+## Data availability
+
+The master dataset combines published and unpublished measurements. Published data are cited in the `Reference` columns; unpublished data are not distributed with this repository.
+
+## How to cite
+
+Klekovkin, V. (2026). *Enamel isotope vegetation workflow* [Software]. https://github.com/<your-username>/enamel-isotope-vegetation-workflow (see `CITATION.cff`).
+Thesis: Klekovkin, V. (2026). *¹³C as tracer of Middle Pleistocene forest development*. M.Sc. thesis, University of Tübingen.
+
+## References
+
+- Cerling, T.E., et al. (2021). *Frontiers in Ecology and Evolution* 9, 638568. https://doi.org/10.3389/fevo.2021.638568
+- Tejada-Lara, J.V., et al. (2018). Body mass predicts isotope enrichment in herbivorous mammals. *Proceedings of the Royal Society B* 285(1881).
+- Kohn, M.J. (2010). Carbon isotope compositions of terrestrial C3 plants as indicators of (paleo)ecology and (paleo)climate. *PNAS* 107. https://doi.org/10.1073/pnas.1004933107
+- Pearce, E.A., et al. (2023). Substantial light woodland and open vegetation characterised the temperate forest biome before *Homo sapiens*. *Science Advances* 9, eadi9135.
+- TODO: add the exact source of the "C3 mean (Pushkina)" reference line.
+
+## Acknowledgements
+
+Thesis supervision: Prof. Hervé Bocherens and Dr. Dorothee Drucker, University of Tübingen. <!-- confirm wording and data-sharing permission with the supervisors before publishing -->
+
+## License
+
+Code: MIT (see `LICENSE`). Data are not covered by this license.

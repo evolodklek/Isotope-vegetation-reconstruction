@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this workflow, please cite it as below."
+title: "Enamel isotope vegetation workflow: zoned CL/TJ enrichment correction for Pleistocene herbivores"
+authors:
+  - family-names: Klekovkin
+    given-names: Vsevolod
+    affiliation: "University of Tübingen"
+type: software
+license: MIT
+date-released: "2026-12-04"
+repository-code: "https://github.com/<your-username>/enamel-isotope-vegetation-workflow"
+abstract: "R workflow for reconstructing Middle Pleistocene vegetation structure from stable carbon and oxygen isotopes in large-herbivore tooth enamel, comparing alternative enamel-diet correction approaches."
