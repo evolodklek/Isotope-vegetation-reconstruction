@@ -1,6 +1,6 @@
 # Enamel isotope vegetation workflow
 
-**R workflow for reconstructing Middle Pleistocene vegetation structure from stable carbon and oxygen isotopes in large-herbivore tooth enamel. It compares alternative enamel–diet correction approaches (CL and TJ) and combines them in a body-mass-zoned framework.**
+**R workflow for reconstructing Middle Pleistocene vegetation structure from stable carbon and oxygen isotopes in large-herbivore tooth enamel. The workflow compiles a specimen-level dataset, converts enamel δ13C into diet-equivalent δ13C using alternative enrichment-correction approaches, applies a body-mass-zone-based correction strategy, and assesses how correction choice affects site-level vegetation and openness reconstructions.**
 
 Developed for the M.Sc. thesis *¹³C as tracer of Middle Pleistocene forest development* (University of Tübingen, 2026). The case study covers six Middle to Late Pleistocene faunal assemblages in southern Germany, from Mauer (MIS 15) to the Swabian Jura caves Vogelherd and Bockstein (MIS 3).
 
@@ -8,13 +8,7 @@ Developed for the M.Sc. thesis *¹³C as tracer of Middle Pleistocene forest dev
 
 ## What this project does
 
-1. **Builds a specimen-level dataset.** The author compiled a large dataset (153 enamel samples) from published and unpublished isotope data, and assembled the body-mass, physiology and enrichment inputs for each specimen.
-2. **Converts raw enamel values into vegetation-equivalent diet values.** The author studied the calculation methodology and converted measured enamel δ¹³C into diet δ¹³C with two alternative enrichment approaches:
-   - **CL**: digestive-physiology-based enrichment (Cerling et al. 2021)
-   - **TJ**: body-mass-based enrichment (Tejada-Lara et al. 2018)
-3. **Combines them in a mass-zoned rule** (Zones A, B, C) to produce one *final diet value* per specimen.
-4. **Reconstructs vegetation structure** per site: spread, heterogeneity and an *open signal* (share of specimens above a diet-δ¹³C threshold), arranged chronologically.
-5. **Tests how much the choice of method matters:** paired CL/TJ comparisons, a comparison with collagen-derived values, and (new) a sensitivity and reclassification analysis.
+The workflow builds a specimen-level dataset, converts measured enamel δ¹³C values into diet-equivalent δ¹³C values, applies alternative enrichment-correction approaches, and evaluates how the choice of correction affects site-level vegetation and openness reconstructions.
 
 ## Workflow
 
@@ -23,39 +17,86 @@ flowchart TD
     A[("Master dataset<br/>153 specimens, published + unpublished")] --> B["01 Prepare data<br/>standardise columns, harmonise sites"]
     B --> C["Enamel → diet conversion<br/>CL and TJ enrichment"]
     C --> D["Mass zones<br/>A ≤300 kg · B 300–2000 kg · C ≥5000 kg"]
-    D --> E["Zoned final diet δ13C"]
-    D --> F["02 Zone boundaries<br/>offset vs body mass"]
+    D --> E["Zoned final diet δ13C <br/> Zone boundaries<br/>offset vs body mass"]
     E --> G["03 Site openness<br/>spread · SD · open signal"]
     E --> H["05–07 Specimen plots<br/>paired · biplots δ13C–δ18O"]
     E --> I["08 Collagen comparison"]
     E --> J["09 Sensitivity and<br/>reclassification"]
     G --> K["output/figures · output/tables"]
-    F --> K
     H --> K
     I --> K
     J --> K
 ```
 
+## Method-sensitivity analyses
+
+The workflow assesses how much the choice of enrichment-correction approach matters through:
+
+- Paired CL–TJ comparisons at specimen, taxon and site levels.
+- Comparison with collagen-derived carbon-isotope values where available.
+- Sensitivity and reclassification analyses.
+- Site-level analyses with and without compositionally mixed or
+  time-averaged assemblages.
+
+These analyses test whether the main ecological patterns are robust to the correction strategy, rather than claiming that either correction provides a definitive estimate of true Pleistocene diet.
+
 ## The calculation
 
-**Enamel → diet.** With α = (δ¹³C<sub>enamel</sub> + 1000) / (δ¹³C<sub>diet</sub> + 1000) and ε = (α − 1) × 1000:
+Measured enamel δ¹³C values are converted into diet-equivalent δ¹³C values
+using two alternative enrichment-correction approaches:
 
-```
-δ13C_diet = (δ13C_enamel + 1000) / (1 + ε / 1000) − 1000
-```
+- **CL**: digestive-physiology-based enrichment following Cerling et al. (2021)
+- **TJ**: body-mass-based enrichment following Tejada-Lara et al. (2018)
 
-ε comes from CL (by digestive physiology) or TJ (by body mass). The master table carries the resulting columns (`d13C_CL`, `d13C_TJ` and their min/max); script 01 recomputes diet values from the ε columns and reports any inconsistency.
+The conversion uses the enamel–diet enrichment relationship:
+
+\[
+\alpha = \frac{\delta^{13}C_{\text{enamel}} + 1000}
+{\delta^{13}C_{\text{diet}} + 1000}
+\]
+
+\[
+\varepsilon = (\alpha - 1) \times 1000
+\]
+
+\[
+\delta^{13}C_{\text{diet}} =
+\frac{\delta^{13}C_{\text{enamel}} + 1000}
+{1 + \varepsilon / 1000} - 1000
+\]
+
+The enrichment factor, ε, is derived either from CL, which uses digestive
+physiology, or from TJ, which uses body mass. The master dataset contains
+the resulting CL and TJ enrichment values, including available minimum and
+maximum estimates. Script `01_prepare_data.R` recalculates diet values from
+the enrichment columns and reports any inconsistencies with the original
+derived values.
 
 **Zoned rule** (`R/utils_method.R`, parameters in `config/config.R`):
 
-| Zone | Body mass | Estimates kept | Final diet value |
-|---|---|---|---|
-| A (small) | ≤ 300 kg | CL and TJ | mean of CL and TJ |
-| B (medium) | 300–2000 kg | CL primary, adjusted toward TJ | CL shifted by `cl_shift_permil` (1 ‰) toward TJ |
-| C (large) | ≥ 5000 kg | CL only | CL |
-| — | 2000–5000 kg | undefined | `NA` (a warning is printed) |
+The two correction approaches are combined through a body-mass zoned rule. The zones were defined from the observed relationship between CL–TJ offsets, body mass, digestive physiology, and site-level faunal composition.
 
-**Open signal.** Share of specimens whose final diet δ¹³C is above −27 ‰ (equivalent to −13 ‰ in enamel). The two thresholds are the same line on two scales, 14 ‰ apart, not independent tests.
+| Zone | Body mass | Estimates retained | Final diet value |
+|---|---:|---|---|
+| A: small-bodied taxa | ≤ 300 kg | CL and TJ | Mean of CL and TJ |
+| B: mid-sized taxa | 300–2,000 kg | CL primary; TJ sensitivity check | CL shifted by `cl_shift_permil` (1‰) toward TJ |
+| Undefined interval | 2,000–5,000 kg | None | `NA`; a warning is issued |
+| C: large-bodied taxa | ≥ 5,000 kg | CL only | CL |
+
+The zoning framework was developed from observed CL–TJ divergence across sites and faunal assemblages. Zone A showed meaningful divergence between the two correction approaches, so both estimates were retained and interpreted together. Zone B showed relatively limited divergence, and CL was used as the primary estimate while TJ was retained as a sensitivity check. Zone C was treated with CL only because TJ showed larger and more consistent divergence in very large-bodied taxa, particularly where body mass approached or exceeded the calibrated range of the TJ regression.
+
+This approach does not claim that either correction is universally superior. Instead, it applies a transparent, zone-specific correction strategy and tests whether ecological interpretations depend on the correction used.
+
+## Vegetation reconstruction
+
+For each site, the workflow reconstructs vegetation structure using:
+
+- The spread and standard deviation of final diet δ¹³C values.
+- Within-site and among-taxon heterogeneity.
+- The proportion of specimens with an open isotopic signal.
+- Chronological arrangement of sites and assemblages.
+
+The open signal is defined as the share of specimens whose final diet δ¹³C value is above −27‰. This corresponds to an enamel δ¹³C threshold of approximately −13‰. The two thresholds represent the same ecological boundary expressed on different scales; they are separated by 14‰ and are not treated as independent tests.
 
 ## Repository structure
 
