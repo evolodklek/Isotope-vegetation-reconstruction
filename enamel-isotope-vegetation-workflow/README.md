@@ -219,7 +219,8 @@ definitive estimate of true Pleistocene diet.
 
 ## Workflow
 
-```text
+```mermaid
+text
 flowchart TD
     A[("Master dataset153 specimenspublished + unpublished")] --> B["01 Prepare datastandardise columnsharmonise sites"]
     B --> C["02 Enamel-to-diet conversionCL and TJ enrichment"]
