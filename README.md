@@ -236,7 +236,7 @@ Figures from the thesis (generated again, with the current scripts, in `output/f
 |:---:|:---:|
 | <img src="enamel-isotope-vegetation-workflow/docs/figures/zone_boundaries.png" width="420"> | <img src="enamel-isotope-vegetation-workflow/docs/figures/paired_cervids.png" width="420"> |
 | CL–TJ offset against body mass, with zones | TJ vs CL for the same individuals (cervids) |
-| <img src="enamel-isotope-vegetation-workflow/docs/figures/boxplots_by_taxon.png" width="420"> | <img src="enamel-isotope-vegetation-workflow/docs/figures/paired_proboscideans.pngg" width="420"> |
+| <img src="enamel-isotope-vegetation-workflow/docs/figures/boxplots_by_taxon.png" width="420"> | <img src="enamel-isotope-vegetation-workflow/docs/figures/paired_proboscideans.png" width="420"> |
 | CL and TJ by taxon | TJ vs CL for proboscideans |
 
 ## Configuration and sensitivity
