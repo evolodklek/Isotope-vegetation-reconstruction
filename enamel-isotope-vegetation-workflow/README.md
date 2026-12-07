@@ -216,36 +216,49 @@ correction strategy, rather than claiming that either correction provides a
 definitive estimate of true Pleistocene diet.
 </p>
 
-<h2>Workflow</h2>
 
-<pre>
+## Workflow
+
+```text
 flowchart TD
-    A[("Master dataset<br/>153 specimens<br/>published + unpublished")] --> B["01 Prepare data<br/>standardise columns<br/>harmonise sites"]
-    B --> C["02 Enamel-to-diet conversion<br/>CL and TJ enrichment"]
-    C --> D["03 Body-mass zones<br/>A &le;300 kg<br/>B 300&ndash;2,000 kg<br/>C &ge;5,000 kg"]
-    D --> E["04 Zoned final diet &delta;13C<br/>zone-specific correction rule"]
-    E --> F["05 Site openness<br/>spread &middot; SD &middot; open signal"]
-    E --> G["06 Specimen plots<br/>paired CL&ndash;TJ<br/>&delta;13C&ndash;&delta;18O biplots"]
+    A[("Master dataset153 specimenspublished + unpublished")] --> B["01 Prepare datastandardise columnsharmonise sites"]
+    B --> C["02 Enamel-to-diet conversionCL and TJ enrichment"]
+    C --> D["03 Body-mass zonesA ≤300 kgB 300–2,000 kgC ≥5,000 kg"]
+    D --> E["04 Zoned final diet δ¹³Czone-specific correction rule"]
+    E --> F["05 Site opennessspread · SD · open signal"]
+    E --> G["06 Specimen plotspaired CL–TJδ¹³C–δ¹⁸O biplots"]
     E --> H["07 Collagen comparison"]
-    E --> I["08 Sensitivity and<br/>reclassification"]
-    F --> J["output/figures<br/>output/tables"]
+    E --> I["08 Sensitivity andreclassification"]
+    F --> J["output/figuresoutput/tables"]
     G --> J
     H --> J
     I --> J
-</pre>
+```
 
-<h2>Repository structure</h2>
+## Repository structure
 
-<pre>
+```text
 .
-&#9500;&#9472;&#9472; config/
-&#9500;&#9472;&#9472; data/
-&#9500;&#9472;&#9472; R/
-&#9500;&#9472;&#9472; output/
-&#9500;&#9472;&#9472; README.html
-&#9492;&#9472;&#9472; .gitignore
-</pre>
-
+├── config/
+│   └── config.R
+├── data/
+│   └── master_dataset.xlsx
+├── R/
+│   ├── 01_prepare_data.R
+│   ├── 02_enamel_diet_conversion.R
+│   ├── 03_body_mass_zones.R
+│   ├── 04_final_diet_values.R
+│   ├── 05_site_openness.R
+│   ├── 06_specimen_plots.R
+│   ├── 07_collagen_comparison.R
+│   ├── 08_sensitivity_reclassification.R
+│   └── utils_method.R
+├── output/
+│   ├── figures/
+│   └── tables/
+├── README.md
+└── .gitignore
+```
 <h2>Important note</h2>
 
 <p>
