@@ -233,13 +233,13 @@ install.packages(c("plotly","htmlwidgets"))   # optional
 Figures from the thesis (generated again, with the current scripts, in `output/figures/`).
 
 | | |
-|---|---|
-| ![Zone boundaries](docs/figures/zone_boundaries.png) | ![Paired cervids](docs/figures/paired_cervids.png) |
+|:---:|:---:|
+| <img src="docs/figures/zone_boundaries.png" width="420"> | <img src="docs/figures/paired_cervids.png" width="420"> |
 | CL–TJ offset against body mass, with zones | TJ vs CL for the same individuals (cervids) |
-| ![Boxplots by taxon](C:\Users\evolo\OneDrive\Desktop\Github thesis\enamel-isotope-vegetation-workflow\output\figures\boxplots_by_taxon) |
-| CL and TJ by taxon |
-| ![Proboscideans](docs/figures/paired_proboscideans.png) | |
-| TJ vs CL for proboscideans | |
+| <img src="docs/figures/boxplots_by_taxon.png" width="420"> | <img src="docs/figures/paired_proboscideans.png" width="420"> |
+| CL and TJ by taxon | TJ vs CL for proboscideans |
+| <img src="docs/figures/raw_vs_diet_group2.png" width="420"> | |
+| Raw enamel to diet values per specimen | |
 
 ## Configuration and sensitivity
 
