@@ -236,8 +236,8 @@ Figures from the thesis (generated again, with the current scripts, in `output/f
 |---|---|
 | ![Zone boundaries](docs/figures/zone_boundaries.png) | ![Paired cervids](docs/figures/paired_cervids.png) |
 | CL–TJ offset against body mass, with zones | TJ vs CL for the same individuals (cervids) |
-| ![Raw vs diet](docs/figures/raw_vs_diet_group2.png) | ![Boxplots by taxon](docs/figures/boxplots_by_taxon.png) |
-| Raw enamel to diet values per specimen | CL and TJ by taxon |
+| ![Boxplots by taxon](C:\Users\evolo\OneDrive\Desktop\Github thesis\enamel-isotope-vegetation-workflow\output\figures\boxplots_by_taxon) |
+| CL and TJ by taxon |
 | ![Proboscideans](docs/figures/paired_proboscideans.png) | |
 | TJ vs CL for proboscideans | |
 
