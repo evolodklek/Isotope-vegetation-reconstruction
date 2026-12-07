@@ -178,6 +178,41 @@ install.packages(c("plotly","htmlwidgets"))   # optional
     
     The remaining scripts can be run one by one in numerical order. Figures are saved to `output/figures/`, tables to `output/tables/`.
 
+### Columns
+
+**Core** = needed by every run. **Script-specific** = only the named scripts stop without it. **Optional** = read and kept, but not needed for the figures.
+
+|#|Column header|Type|Required|Description|
+|---|---|---|---|---|
+|1|`Taxon`|text|Core|Species name, e.g. `Cervus elaphus`. The same spelling must be used for all specimens of a taxon.|
+|2|`Origin`|text|Optional|Locality as recorded (e.g. a cave or pit). Used for the Bad Cannstatt split (script 03) and the per-locality biplots (script 07).|
+|3|`Sites`|text|Core|Site group used for the analysis (see the format rules above). If the whole column is missing, `Origin` is used instead.|
+|4|`CO3-content`|number|Optional|Carbonate content of the enamel (%).|
+|5|`d13C (‰ VPDB)`|number|Core|Measured enamel δ¹³C.|
+|6|`d18O (‰ SMOW)`|number|Script 07|Measured enamel δ¹⁸O. Specimens without it are left out of the biplots.|
+|7|`Mesowear`|text/number|Optional|Mesowear score where available.|
+|8|`Tooth`|text|Optional|Tooth position, e.g. `M2`.|
+|9|`Reference` (first)|text|Optional|Source of the isotope data, or "unpublished".|
+|10|`BM estimates (kg)`|number|Core|Body-mass estimate; decides the mass zone.|
+|11|`BM_min (kg)`|number|Script 02|Lower bound of the body-mass range.|
+|12|`BM_max (kg)`|number|Script 02|Upper bound of the body-mass range.|
+|13|`Reference` (second)|text|Optional|Source of the body-mass estimate.|
+|14|`Physiology`|text|Optional|Digestive-physiology class used for CL.|
+|15|`Formula`|text|Optional|TJ regression used.|
+|16–18|`LN(TJ)`, `LN(TJ_MIN)`, `LN(TJ_MAX)`|number|Optional|Log inputs of the TJ regression, kept as provided.|
+|19|`TJ`|number|Check only|TJ enrichment ε (‰). Used only for the consistency check in script 01.|
+|20–21|`TJ_MIN`, `TJ_MAX`|number|Optional|ε for the minimum and maximum body mass.|
+|22|`d13C_TJ`|number|Core|Diet δ¹³C from TJ.|
+|23|`d13C_TJ_MIN`|number|Scripts 02, 06|Lower bound of the TJ diet value.|
+|24|`d13C_TJ_MAX`|number|Scripts 02, 06|Upper bound of the TJ diet value.|
+|25|`CL`|number|Check only|CL enrichment ε (‰). Used only for the consistency check in script 01.|
+|26|`d13C_CL`|number|Core|Diet δ¹³C from CL.|
+|27|`d13C_CL_MIN`|number|Script 06|Lower bound of the CL diet value.|
+|28|`d13C_CL_MAX`|number|Script 06|Upper bound of the CL diet value.|
+|29|`Mass zone`|text|Optional|Zone as recorded (`Zone A`, `Zone B`, `Zone C`). Recomputed from body mass and cross-checked.|
+|30|`Method`|text|Optional|Method label as recorded.|
+|31|`Final values`|number|Optional|Final diet value as recorded. Recomputed and cross-checked.|
+
 ## Script reference
 
 | Script | Purpose | Main outputs |
