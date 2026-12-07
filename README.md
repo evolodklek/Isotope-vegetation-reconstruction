@@ -140,7 +140,7 @@ The open signal is defined as the share of specimens whose final diet δ¹³C va
 └── output/{figures,tables}/     # generated
 ```
 
-Getting started
+## Getting started
 
 **Requirements:** R ≥ 4.1 and the packages `dplyr`, `tidyr`, `ggplot2`, `readxl`, `readr`, `stringr`, `forcats`, `tibble`, `patchwork`, `ggrepel` (optional: `plotly`, `htmlwidgets` for the interactive figure).
 
