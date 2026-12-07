@@ -90,7 +90,7 @@ The two correction approaches are combined through a body-mass zoned rule. The z
 |---|---:|---|---|
 | A: small-bodied taxa | ≤ 300 kg | CL and TJ | Mean of CL and TJ |
 | B: mid-sized taxa | 300–2,000 kg | CL primary; TJ sensitivity check | CL shifted by `cl_shift_permil` (1‰) toward TJ |
-| Undefined interval | 2,000–5,000 kg | None | `NA`; a warning is issued |
+| Undefined interval | 2,000–5,000 kg | None | `NA`; not included into the study dataset |
 | C: large-bodied taxa | ≥ 5,000 kg | CL only | CL |
 
 The zoning framework was developed from observed CL–TJ divergence across sites and faunal assemblages. Zone A showed meaningful divergence between the two correction approaches, so both estimates were retained and interpreted together. Zone B showed relatively limited divergence, and CL was used as the primary estimate while TJ was retained as a sensitivity check. Zone C was treated with CL only because TJ showed larger and more consistent divergence in very large-bodied taxa, particularly where body mass approached or exceeded the calibrated range of the TJ regression.
