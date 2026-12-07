@@ -41,8 +41,6 @@ These analyses test whether the main ecological patterns are robust to the corre
 
 ## The calculation
 
-<h2>Enamel-to-diet conversion</h2>
-
 <p>
 Measured enamel &delta;<sup>13</sup>C values are converted into diet-equivalent
 &delta;<sup>13</sup>C values using two alternative enrichment-correction approaches:
