@@ -4,7 +4,6 @@
 
 Developed for the M.Sc. thesis *¹³C as tracer of Middle Pleistocene forest development* (University of Tübingen, 2026). The case study covers six Middle to Late Pleistocene faunal assemblages in southern Germany, from Mauer (MIS 15) to the Swabian Jura caves Vogelherd and Bockstein (MIS 3).
 
----
 
 ## What this project does
 
