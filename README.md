@@ -41,35 +41,48 @@ These analyses test whether the main ecological patterns are robust to the corre
 
 ## The calculation
 
-Measured enamel δ¹³C values are converted into diet-equivalent δ¹³C values
-using two alternative enrichment-correction approaches:
+<h2>Enamel-to-diet conversion</h2>
 
-- **CL**: digestive-physiology-based enrichment following Cerling et al. (2021)
-- **TJ**: body-mass-based enrichment following Tejada-Lara et al. (2018)
+<p>
+Measured enamel &delta;<sup>13</sup>C values are converted into diet-equivalent
+&delta;<sup>13</sup>C values using two alternative enrichment-correction approaches:
+</p>
 
-The conversion uses the enamel–diet enrichment relationship:
+<ul>
+  <li>
+    <strong>CL:</strong> digestive-physiology-based enrichment following
+    Cerling et al. (2021).
+  </li>
+  <li>
+    <strong>TJ:</strong> body-mass-based enrichment following
+    Tejada-Lara et al. (2018).
+  </li>
+</ul>
 
-\[
-\alpha = \frac{\delta^{13}C_{\text{enamel}} + 1000}
-{\delta^{13}C_{\text{diet}} + 1000}
-\]
+<p>
+The conversion uses the enamel&ndash;diet enrichment relationship:
+</p>
 
-\[
-\varepsilon = (\alpha - 1) \times 1000
-\]
+<p>
+<em>&alpha;</em> =
+(&delta;<sup>13</sup>C<sub>enamel</sub> + 1000) /
+(&delta;<sup>13</sup>C<sub>diet</sub> + 1000)
+</p>
 
-\[
-\delta^{13}C_{\text{diet}} =
-\frac{\delta^{13}C_{\text{enamel}} + 1000}
-{1 + \varepsilon / 1000} - 1000
-\]
+<p>
+<em>&epsilon;</em> = (<em>&alpha;</em> &minus; 1) &times; 1000
+</p>
 
-The enrichment factor, ε, is derived either from CL, which uses digestive
-physiology, or from TJ, which uses body mass. The master dataset contains
-the resulting CL and TJ enrichment values, including available minimum and
-maximum estimates. Script `01_prepare_data.R` recalculates diet values from
-the enrichment columns and reports any inconsistencies with the original
-derived values.
+<p>
+&delta;<sup>13</sup>C<sub>diet</sub> =
+((&delta;<sup>13</sup>C<sub>enamel</sub> + 1000) /
+(1 + <em>&epsilon;</em> / 1000)) &minus; 1000
+</p>
+
+<p>
+The enrichment factor, <em>&epsilon;</em>, is derived either from CL, which uses digestive physiology, or from TJ, which uses body mass. The master dataset contains the resulting CL and TJ enrichment values, including available minimum and maximum estimates. Script <code>01_prepare_data.R</code> recalculates diet values from the enrichment columns and reports any inconsistencies with the original derived values.
+</p>
+
 
 **Zoned rule** (`R/utils_method.R`, parameters in `config/config.R`):
 
