@@ -257,18 +257,6 @@ These are parameters and design choices to be aware of when interpreting results
 - **Undefined mass range.** Specimens between 2000 and 5000 kg get no final value (none in the thesis dataset).
 - **TJ and CL enrichment values are read from the dataset.** The regression coefficients and physiology classes are not re-implemented here.
 
-## Roadmap
-
-- Monte Carlo propagation of CL/TJ and body-mass uncertainty, giving the probability that a specimen is open
-- Data-derived divergence threshold instead of a fixed value
-- Continuous weighting of CL and TJ instead of hard zones
-- Mixture models on δ¹³C–δ¹⁸O for time-averaged assemblages
-- Validation on modern reference taxa with known diet and habitat
-
-## Data availability
-
-The master dataset combines published and unpublished measurements. Published data are cited in the `Reference` columns; unpublished data are not distributed with this repository.
-
 ## How to cite
 
 Klekovkin, V. (2026). *Enamel isotope vegetation workflow* [Software]. https://github.com/<your-username>/enamel-isotope-vegetation-workflow (see `CITATION.cff`).
