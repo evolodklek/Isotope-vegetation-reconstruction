@@ -140,19 +140,33 @@ The open signal is defined as the share of specimens whose final diet δ¹³C va
 └── output/{figures,tables}/     # generated
 ```
 
-## Getting started
+Getting started
 
-**Requirements:** R ≥ 4.1 and the packages `dplyr`, `tidyr`, `ggplot2`, `readxl`, `readr`, `stringr`, `forcats`, `tibble`, `patchwork`, `ggrepel` (optional: `plotly`, `htmlwidgets` for the interactive figure).
+Requirements: R ≥ 4.1 and the packages dplyr, tidyr, ggplot2, readxl, readr, stringr, forcats, tibble, patchwork, ggrepel (optional: plotly, htmlwidgets for the interactive figure).
 
-```r
+r
 install.packages(c("dplyr","tidyr","ggplot2","readxl","readr","stringr",
                    "forcats","tibble","patchwork","ggrepel"))
 install.packages(c("plotly","htmlwidgets"))   # optional
-```
+Clone or download the repository and note the full path of the folder that contains config/, R/ and scripts/ (the project root).
+Tell R where the project root is. Every script uses relative paths such as config/config.R, so the working directory must be the project root. Run this once per R session, in the R console and not inside any project file:
+r
+setwd("C:/Users/<your-user-name>/.../enamel-isotope-vegetation-workflow")   # your REAL path
+getwd()        # prints the folder R is working in
+list.files()   # should show: config  data  docs  output  R  scripts ...
+Use forward slashes (/), even on Windows. A backslash path such as "C:\Users\..." gives an error. Write \\ instead if you need backslashes.
+Replace everything after setwd( with the real path of your folder. The path in the example is only a placeholder; if it does not exist, R stops with cannot change working directory.
+In RStudio you can also use Session → Set Working Directory → Choose Directory…, or create an RStudio Project in the folder (File → New Project → Existing Directory) so that the working directory is set automatically each time.
+If list.files() does not show config and scripts, you are in the wrong folder, and script 01 will stop with "Run scripts from the project root".
+Do not put setwd() or install.packages() into config/config.R or any other script of the project. They belong in the console only.
+Install the packages once (see Requirements above).
+Add the master table at data/raw/master_dataset.xlsx (or .csv). The exact columns are described in Dataset structure.
+Run the workflow. Start with script 01, which must always run first:
+r
+source("scripts/01_prepare_data.R")   # prepares the data and runs the checks
+source("scripts/run_all.R")           # or: run all scripts in order
 
-1. Clone the repository and open the folder as the R working directory (the scripts expect the project root).
-2. Put your master table at `data/raw/master_dataset.xlsx` (or `.csv`; see `data/README.md` for the columns).
-3. Run everything: `source("scripts/run_all.R")`, or run the scripts one by one in numerical order (script 01 must run first).
+The remaining scripts can be run one by one in numerical order. Figures are saved to output/figures/, tables to output/tables/.
 
 ## Script reference
 
