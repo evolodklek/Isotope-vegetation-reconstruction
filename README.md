@@ -150,7 +150,7 @@ install.packages(c("plotly","htmlwidgets"))   # optional
     - Do not put `setwd()` or `install.packages()` into `config/config.R` or any other script of the project. They belong in the console only.
 3. **Install the packages once** (see Requirements above).
     
-4. **Add the master table** at `data/raw/master_dataset.xlsx` (or `.csv`). The exact columns are described in [Dataset structure](https://claude.ai/chat/ee8530d1-6f92-4c63-b8e2-04480aef75af#dataset-structure-master-table-template).
+4. **Add the master table** at `data/raw/master_dataset.xlsx` (or `.csv`). The exact columns are described.
     
 5. **Run the workflow.** Start with script 01, which must always run first:
     
