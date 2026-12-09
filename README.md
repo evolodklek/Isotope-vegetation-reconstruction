@@ -1,6 +1,6 @@
 # Enamel isotope vegetation workflow
 
-**R workflow for reconstructing Middle Pleistocene vegetation structure from stable carbon and oxygen isotopes in large-herbivore tooth enamel. The workflow compiles a specimen-level dataset, converts enamel δ13C into diet-equivalent δ13C using alternative enrichment-correction approaches, applies a body-mass-zone-based correction strategy, and assesses how correction choice affects site-level vegetation and openness reconstructions.**
+**R workflow for reconstructing Middle Pleistocene vegetation structure from stable carbon and oxygen isotopes in large-herbivore tooth enamel. The workflow compiles a specimen-level dataset, converts enamel δ13C into diet-equivalent δ13C using alternative enrichment-correction approaches, applies a body-mass zone orientated correction selective strategy, and assesses how correction choice affects site-level vegetation and openness reconstructions.**
 
 Developed for the M.Sc. thesis *¹³C as tracer of Middle Pleistocene forest development* (University of Tübingen, 2026). The case study covers six Middle to Late Pleistocene faunal assemblages in southern Germany, from Mauer (MIS 15) to the Swabian Jura caves Vogelherd and Bockstein (MIS 3).
 
