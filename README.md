@@ -32,7 +32,7 @@ flowchart TD
 The workflow assesses how much the choice of enrichment-correction approach matters through:
 
 - Paired CL (Cerling et al. 2021) and TJ (Tejada-Lara et al. 2018) comparisons at specimen, taxon and site levels.
-- Comparison with collagen-derived carbon-isotope values where available.
+- Comparison with collagen-derived carbon-isotope values (if they are available).
 - Sensitivity and reclassification analyses.
 - Site-level analyses with and without compositionally mixed or
   time-averaged assemblages.
