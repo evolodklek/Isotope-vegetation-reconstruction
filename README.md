@@ -58,26 +58,9 @@ Measured enamel &delta;<sup>13</sup>C values are converted into diet-equivalent
 </ul>
 
 <p>
-The conversion uses the enamel&ndash;diet enrichment relationship:
+The conversion uses the enamel&ndash;diet enrichment relationship.
 </p>
-
-<p>
-<em>&alpha;</em> =
-(&delta;<sup>13</sup>C<sub>enamel</sub> + 1000) /
-(&delta;<sup>13</sup>C<sub>diet</sub> + 1000)
 </p>
-
-<p>
-<em>&epsilon;</em> = (<em>&alpha;</em> &minus; 1) &times; 1000
-</p>
-
-<p>
-&delta;<sup>13</sup>C<sub>diet</sub> =
-((&delta;<sup>13</sup>C<sub>enamel</sub> + 1000) /
-(1 + <em>&epsilon;</em> / 1000)) &minus; 1000
-</p>
-
-<p>
 The enrichment factor, <em>&epsilon;</em>, is derived either from CL, which uses digestive physiology, or from TJ, which uses body mass. The master dataset contains the resulting CL and TJ enrichment values, including available minimum and maximum estimates. Script <code>01_prepare_data.R</code> recalculates diet values from the enrichment columns and reports any inconsistencies with the original derived values.
 </p>
 
