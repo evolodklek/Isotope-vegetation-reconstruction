@@ -235,10 +235,8 @@ These are parameters and design choices to be aware of when interpreting results
 - **Zones are applied by body mass but diagnosed by offset.** Script 02 reports where the two definitions disagree. Zones A and C are almost single taxonomic groups, so body mass and taxon cannot be separated.
 - **The −27 ‰ baseline is fixed from MIS 15 to MIS 3.** No correction for changing atmospheric δ¹³C or precipitation is applied.
 - **Collagen comparison (script 08) is a consistency check, not an accuracy test.** Enamel (Vogelherd/Bockstein, n = 5) and collagen (Hohle Fels, n = 7) come from different localities, and in this table the zoned value equals CL − 1 ‰ by construction.
-- **Open signal is not land cover.** The share of specimens above a threshold is not directly comparable with pollen-based land-cover proportions (REVEALS-LOVE). The 80 % line is shown for orientation only.
-- **Chronology labels need verification.** The original scripts disagree (Bad Cannstatt: MIS 5 vs MIS 11; Sammet: MIS 10 vs MIS 11). Edit `config$chronology` once confirmed.
 - **Undefined mass range.** Specimens between 2000 and 5000 kg get no final value (none in the thesis dataset).
-- **TJ and CL enrichment values are read from the dataset.** The regression coefficients and physiology classes are not re-implemented here.
+- **TJ and CL enrichment values are read from the dataset.** 
 
 ## How to cite
 
